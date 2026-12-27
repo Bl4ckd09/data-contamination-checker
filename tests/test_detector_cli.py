@@ -38,17 +38,13 @@ def test_cli_writes_report_file(tmp_path: Path) -> None:
     output_path = tmp_path / "report.json"
 
     train_path.write_text(
-        "the answer is forty two
-"
-        "transformers are sequence models
-",
+        "the answer is forty two\n"
+        "transformers are sequence models\n",
         encoding="utf-8",
     )
     benchmark_path.write_text(
-        "the answer is forty-two
-"
-        "basketball teams play five-on-five
-",
+        "the answer is forty-two\n"
+        "basketball teams play five-on-five\n",
         encoding="utf-8",
     )
 

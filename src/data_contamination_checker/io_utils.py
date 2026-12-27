@@ -59,5 +59,4 @@ def write_report(path: str | Path, payload: dict[str, Any]) -> None:
     destination = Path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     content = json.dumps(payload, indent=2, ensure_ascii=False)
-    destination.write_text(f"{content}
-", encoding="utf-8")
+    destination.write_text(f"{content}\n", encoding="utf-8")
