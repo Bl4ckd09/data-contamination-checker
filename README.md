@@ -25,14 +25,16 @@ Input files:
 | `--semantic-threshold` | 0.75 |
 | `--combined-threshold` | 0.78 |
 | `--top-k` | 5 |
-| `--keep-case` | off (has no effect on scores today) |
+| `--keep-case` | off, so text is lowercased |
 
 ## Limits
 
-- **English and other unaccented Latin text only.** The word score reads only A to Z, digits, `_` and `'`. An exact copy in Korean or Russian scores 0.6 and is not flagged at the default settings.
+- **Chinese, Japanese and Thai catch exact copies only.** The word score splits on spaces and punctuation. These languages do not put spaces between words, so a one-character edit can drop that score to 0.
 - **Small rewrites can pass.** With the defaults, "the capital city of france is paris" is not flagged against "the capital of france is paris". Lower the thresholds to catch it.
 - The word score compares shared words. It does not understand meaning, so it misses paraphrases.
 - Every benchmark item is compared with every training sample, so large corpora are slow.
+- Text with no letters or digits, such as emoji, is never flagged at the default settings.
+- Text is not Unicode-normalized. The same accented or Korean text stored in two Unicode forms (NFC and NFD) can be missed.
 
 ## Tests
 

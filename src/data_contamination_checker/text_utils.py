@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 _WHITESPACE_RE = re.compile(r"\s+")
-_TOKEN_RE = re.compile(r"[A-Za-z0-9_']+")
+_TOKEN_RE = re.compile(r"[\w']+")
 
 
 def normalize_text(text: str, lowercase: bool = True) -> str:
@@ -16,7 +16,7 @@ def normalize_text(text: str, lowercase: bool = True) -> str:
 
 def word_tokens(text: str) -> list[str]:
     """Split text into simple alphanumeric word tokens."""
-    return _TOKEN_RE.findall(normalize_text(text, lowercase=True))
+    return _TOKEN_RE.findall(normalize_text(text, lowercase=False))
 
 
 def char_ngrams(text: str, ngram_size: int) -> set[str]:
@@ -24,7 +24,7 @@ def char_ngrams(text: str, ngram_size: int) -> set[str]:
     if ngram_size <= 0:
         raise ValueError("ngram_size must be positive")
 
-    normalized = normalize_text(text, lowercase=True)
+    normalized = normalize_text(text, lowercase=False)
     if not normalized:
         return set()
 
